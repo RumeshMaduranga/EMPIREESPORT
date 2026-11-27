@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>EMPIRE ESPORT | Official Website</title>
+<link rel="icon" type="image/png" href="empire-logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home"><img class="brand-logo" src="empire-logo.png" alt="EMPIRE ESPORT logo"><span>EMPIRE <b>ESPORT</b></span></a>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#events">Tournaments</a><a href="#teams">Teams</a><a href="#rankings">Leaderboard</a><a href="#news">News</a></nav>
+  <a class="btn small" href="#events">Compete Now ↗</a>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy"><div class="eyebrow"><i></i> OFFICIAL ESPORTS ORGANIZATION</div>
+  <h1>RULE THE<br><em>ARENA.</em></h1>
+  <p>One team. One vision. One Empire. Compete in tournaments, climb the rankings, and make your name known.</p>
+  <div class="actions"><a class="btn" href="#events">Explore Tournaments ↗</a><a class="btn ghost" href="#teams">Meet The Teams</a></div>
+  <div class="stats"><div><b id="eventCount">03</b><span>TOURNAMENTS</span></div><div><b id="teamCount">03</b><span>TEAMS</span></div><div><b>ESPORTS</b><span>COMMUNITY</span></div></div>
+ </div>
+ <div class="hero-emblem"><div class="ring"></div><img class="hero-logo" src="empire-logo.png" alt="EMPIRE ESPORT dragon emblem"><small>STRENGTH · SKILL · VICTORY</small></div>
+ <div class="hero-foot">SRI LANKA · EST. 2026</div>
+</section>
+
+<section class="section" id="events">
+ <div class="section-head"><div><div class="eyebrow">ENTER THE COMPETITION</div><h2>FEATURED <em>TOURNAMENTS</em></h2></div><span>01 / EVENTS</span></div>
+ <div class="cards" id="eventsGrid"></div>
+</section>
+<section class="section dark" id="rankings">
+ <div class="section-head"><div><div class="eyebrow">PROVE YOUR POSITION</div><h2>EMPIRE <em>LEADERBOARD</em></h2></div><span>02 / RANKINGS</span></div>
+ <div class="table-wrap"><table><thead><tr><th>RANK</th><th>TEAM / PLAYER</th><th>MATCHES</th><th>WINS</th><th>POINTS</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+ <p class="hint">Sample standings — update official match results in the Admin Panel.</p>
+</section>
+<section class="section" id="teams">
+ <div class="section-head"><div><div class="eyebrow">UNITED BY COMPETITION</div><h2>MEET THE <em>EMPIRE</em></h2></div><span>03 / ROSTER</span></div>
+ <div class="cards teams" id="teamsGrid"></div>
+</section>
+<section class="prize"><div class="prize-icon">✦</div><div><div class="eyebrow">THE REWARD IS YOURS TO CLAIM</div><h2>PLAY HARD. <em>WIN BIG.</em></h2><p>Bring your best squad and compete for glory and prizes.</p></div><a class="btn black" href="#events">View Tournaments ↗</a></section>
+<section class="section" id="news">
+ <div class="section-head"><div><div class="eyebrow">LATEST FROM THE EMPIRE</div><h2>NEWS & <em>UPDATES</em></h2></div><span>04 / INTEL</span></div>
+ <div class="cards" id="newsGrid"></div>
+</section>
+<section class="join"><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>READY TO JOIN<br><em>THE EMPIRE?</em></h2><p>Find your squad. Enter the arena. Make history.</p><a class="btn" href="#events">Find Your Tournament ↗</a></section>
+</main>
+<footer><a class="brand" href="#home"><img class="brand-logo" src="empire-logo.png" alt="EMPIRE ESPORT logo"><span>EMPIRE <b>ESPORT</b></span></a><span>© <b id="year"></b> EMPIRE ESPORT. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+<button class="admin-launch" id="adminOpen">⚙ ADMIN PANEL</button>
+<div class="overlay" id="overlay" aria-hidden="true"><section class="admin">
+ <div class="admin-head"><div><div class="eyebrow">WEBSITE MANAGEMENT</div><h2>ADMIN <em>PANEL</em></h2></div><button id="close" class="close">×</button></div>
+ <p class="warning">Demo admin panel: data is saved only in this browser. Before going public, connect secure admin authentication and a server database.</p>
+ <div class="tabs"><button class="tab active" data-tab="register">Registrations</button><button class="tab" data-tab="results">Match Results</button><button class="tab" data-tab="publish">News</button></div>
+ <div class="tabpage" id="register"><h3>TOURNAMENT REGISTRATION</h3><form id="regForm">
+  <label>Team name<input name="team" required placeholder="Your team"></label><label>Captain name<input name="captain" required placeholder="Team captain"></label><label>Tournament<input name="event" required placeholder="Tournament name"></label><label>Contact details<input name="contact" required placeholder="Discord / WhatsApp"></label><button class="btn">Submit Registration ↗</button>
+ </form><div id="regList" class="records"></div></div>
+ <div class="tabpage hide" id="results"><h3>ADD / UPDATE TEAM RESULT</h3><form id="resultForm" class="form-grid">
+  <label>Team / player<input name="team" required placeholder="Team name"></label><label>Matches<input name="matches" type="number" min="0" required value="1"></label><label>Wins<input name="wins" type="number" min="0" required value="1"></label><label>Points<input name="points" type="number" min="0" required value="10"></label><button class="btn">Save Result ↗</button>
+ </form></div>
+ <div class="tabpage hide" id="publish"><h3>PUBLISH NEWS UPDATE</h3><form id="newsForm">
+  <label>Headline<input name="title" required placeholder="News headline"></label><label>Category<input name="category" required placeholder="ANNOUNCEMENT"></label><label>Description<textarea name="body" rows="3" required placeholder="Write your update"></textarea></label><button class="btn">Publish Update ↗</button>
+ </form></div>
+</section></div><div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
